@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "control-room-for-the-future"
+version = "0.1.0"
+description = "A Python package for ControlRoomForTheFuture"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+dependencies = [
+    "PyQt6>=6.4",
+    "paho-mqtt>=1.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov"]
+
+[project.scripts]
+crf-dashboard  = "control_room_for_the_future.gui.app:main"
+crf-publisher  = "services.publisher.main:main"
+crf-subscriber = "services.subscriber.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
